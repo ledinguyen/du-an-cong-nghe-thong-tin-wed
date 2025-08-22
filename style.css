@@ -1,0 +1,76 @@
+/* Nền nhẹ */
+body{ background:#f8fafc; }
+
+/* Card form trắng + bóng mềm */
+.form-card .flex-auto.p-6{
+  background:#fff;
+  border:1px solid #eef2f7;
+  border-radius:16px;
+  box-shadow:0 20px 40px rgba(2,6,23,.06), 0 2px 10px rgba(2,6,23,.04);
+}
+
+/* Input cao, bo tròn + focus */
+input[type="text"]{
+  height:48px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+}
+input[type="text"]:focus{
+  border-color:#7c3aed;
+  box-shadow:0 0 0 4px rgba(124,58,237,.12);
+  outline:0;
+}
+
+/* Nút Thêm (gradient tím) */
+#btnThem{
+  height:48px;
+  border:0;
+  border-radius:12px;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(90deg,#5e72e4,#825ee4);
+  box-shadow:0 16px 28px rgba(94,114,228,.35);
+}
+#btnThem:hover{ filter:brightness(1.03); }
+
+/* Nút Xóa (gradient đỏ) */
+#btnXoa{
+  height:48px;
+  border:0;
+  border-radius:12px;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(90deg,#f56565,#e53e3e);
+  box-shadow:0 16px 28px rgba(229,62,62,.35);
+}
+#btnXoa:hover{ filter:brightness(1.05); }
+
+/* Hero overlay tím */
+.signin-hero{ position:relative; border-radius:16px; overflow:hidden; }
+.signin-hero::after{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(1000px 500px at 80% 0%, rgba(255,255,255,.06), transparent 60%),
+    linear-gradient(135deg,#9d6bff,#7b55ff 45%,#5b3af2);
+  mix-blend-mode:multiply; opacity:.8; pointer-events:none;
+}
+
+/* Navbar pill gradient tím nhạt + blur */
+.nav-shell{
+  border-radius:16px;
+  padding-top:12px; padding-bottom:12px;
+  background:linear-gradient(90deg,
+    rgba(245,242,255,0.95) 0%,
+    rgba(236,233,254,0.95) 45%,
+    rgba(246,239,252,0.95) 100%);
+  border:1px solid #eef2f7;
+  box-shadow:0 14px 24px rgba(2,6,23,0.08), 0 1px 0 rgba(2,6,23,0.06) inset;
+  backdrop-filter:saturate(200%) blur(14px);
+  -webkit-backdrop-filter:saturate(200%) blur(14px);
+}
+
+.nav-shell ul {
+  display: flex;
+  align-items: center;
+  gap: 48px; /* tăng khoảng cách giữa các mục menu */
+}

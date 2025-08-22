@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xóa bản ghi - Test</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f8fafc;padding:24px}
+    .card{max-width:420px;margin:auto;background:#fff;border:1px solid #eef2f7;border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+    input{width:100%;height:44px;padding:10px;border:1px solid #e5e7eb;border-radius:10px;margin:8px 0 14px}
+    button{width:100%;height:44px;border:0;border-radius:10px;font-weight:700;color:#fff;cursor:pointer}
+    #btnXoa{background:linear-gradient(90deg,#ff6b6b,#e53e3e);box-shadow:0 10px 20px rgba(229,62,62,.25)}
+    #btnXoa:hover{filter:brightness(1.05)}
+    pre{white-space:pre-wrap;background:#0b1020;color:#dce1ff;padding:12px;border-radius:12px;margin-top:16px;max-height:280px;overflow:auto}
+    .tip{font-size:12px;color:#64748b}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Xóa bản ghi (test API)</h3>
+    <p class="tip">Đặt file này cùng thư mục với <code>api_vt_delete.php</code> và mở bằng <b>http://127.0.0.1/qlvt_02/quantri.html</b></p>
+
+    <label for="ma">Mã cây cần xoá (MaC)</label>
+    <input id="ma" type="text" placeholder="vd: C004">
+
+    <button id="btnXoa" type="button">Xóa</button>
+
+    <pre id="out" hidden></pre>
+  </div>
+
+<script>
+(function(){
+  // Gọi API cùng thư mục (tránh sai đường dẫn)
+  const API_URL = new URL('api_vt_delete.php', location.href).toString();
+
+  const btn = document.getElementById('btnXoa');
+  const input = document.getElementById('ma');
+  const out = document.getElementById('out');
+
+  function formEncode(obj){
+    const p = new URLSearchParams();
+    Object.entries(obj).forEach(([k,v]) => p.append(k, v));
+    return p.toString();
+  }
+
+  btn.addEventListener('click', async () => {
+    const MaC = (input.value || '').trim();
+    if (!MaC) { alert('Nhập MaC để xoá'); return; }
+
+    out.hidden = false;
+    out.textContent = 'Đang gửi...';
+
+    // Dùng POST x-www-form-urlencoded cho chắc chắn
+    let res, text = '';
+    try {
+      res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: formEncode({ MaC })
+      });
+      text = await res.text();
+    } catch (e) {
+      out.textContent = 'Lỗi kết nối: ' + e;
+      return;
+    }
+
+    out.textContent = `URL: ${API_URL}
+Method: POST (form)
+Status: ${res.status}
+
+${text}`;
+
+    // Hiển thị alert khi thành công
+    try {
+      const json = JSON.parse(text);
+      if (res.ok && json.status === 'success') {
+        alert('✅ Đã xoá MaC=' + MaC);
+      } else if (json.status === 'not_found') {
+        alert('ℹ️ Không tìm thấy MaC=' + MaC);
+      }
+    } catch {}
+  });
+})();
+</script>
+</body>
+</html>
